@@ -1,0 +1,16 @@
+services:
+  easy-assistant:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "6662:8000"
+    volumes:
+      - assistant-data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  assistant-data:
