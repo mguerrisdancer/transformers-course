@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EASY-RAG</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="chat-panel" aria-label="Chat">
+        <header class="header">
+          <div>
+            <p class="eyebrow">Dynamic RAG assistant</p>
+            <h1>EASY-RAG</h1>
+          </div>
+          <button id="clearButton" class="secondary" type="button">Clear Chat</button>
+        </header>
+
+        <section class="assistant-panel" aria-label="Assistant settings">
+          <div class="assistant-row">
+            <label for="assistantSelect">Assistant</label>
+            <select id="assistantSelect"></select>
+            <button id="deleteAssistantButton" class="secondary danger-button" type="button">Delete</button>
+          </div>
+
+          <details class="new-assistant">
+            <summary>New assistant</summary>
+            <form id="assistantForm" class="assistant-form">
+              <label>
+                Name
+                <input id="assistantName" name="name" type="text" placeholder="Docs helper" required />
+              </label>
+              <label>
+                System prompt
+                <textarea id="systemPrompt" name="systemPrompt" rows="2" required></textarea>
+              </label>
+              <label>
+                Prompt template
+                <textarea id="promptTemplate" name="promptTemplate" rows="5" required></textarea>
+              </label>
+              <label>
+                Top-K
+                <input id="newTopK" type="number" min="1" max="20" step="1" />
+              </label>
+              <label>
+                Threshold
+                <input id="newThreshold" type="number" min="0" max="1" step="0.01" />
+              </label>
+              <button type="submit">Create Assistant</button>
+            </form>
+          </details>
+
+          <form id="retrievalForm" class="inline-fields" aria-label="Retrieval settings">
+            <strong>Retrieval</strong>
+            <label>Top-K <input id="topKInput" type="number" min="1" max="20" step="1" /></label>
+            <label>Threshold <input id="thresholdInput" type="number" min="0" max="1" step="0.01" /></label>
+            <button id="saveRetrievalButton" class="secondary" type="submit">Save</button>
+            <span class="hint">chunks with similarity &ge; threshold are injected</span>
+          </form>
+
+          <form id="documentForm" class="document-form">
+            <strong>Documents</strong>
+            <div class="inline-fields">
+              <label>Chunking
+                <select id="strategySelect">
+                  <option value="chars">chars (sliding window)</option>
+                  <option value="sections">sections (markdown headings)</option>
+                </select>
+              </label>
+              <label class="chars-field">Size <input id="sizeInput" type="number" min="100" max="8000" step="50" /></label>
+              <label class="chars-field">Overlap <input id="overlapInput" type="number" min="0" max="2000" step="10" /></label>
+              <label class="sections-field">Heading level <input id="levelInput" type="number" min="1" max="6" step="1" /></label>
+              <label class="secondary upload-button" for="documentInput">Upload document</label>
+              <input id="documentInput" class="sr-only" type="file" accept=".pdf,.docx,.pptx,.xlsx,.txt,.md,.csv" />
+            </div>
+            <div id="documentStatus" class="document-status">No assistant selected.</div>
+            <ul id="documentList" class="document-list"></ul>
+          </form>
+
+          <div id="assistantError" class="form-error" aria-live="polite"></div>
+        </section>
+
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+        <form id="chatForm" class="composer">
+          <label class="sr-only" for="messageInput">Message</label>
+          <textarea id="messageInput" name="message" rows="3" placeholder="Ask the selected assistant..."></textarea>
+          <button id="sendButton" type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="context-panel" aria-label="Context and token usage">
+        <header>
+          <p class="eyebrow">Transparency</p>
+          <h2>Prompts sent + tokens</h2>
+        </header>
+        <div id="usageSummary" class="usage-summary">No requests yet.</div>
+        <pre id="contextView" class="context-view">[]</pre>
+      </aside>
+    </main>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
